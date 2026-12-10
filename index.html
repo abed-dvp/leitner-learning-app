@@ -1,0 +1,91 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem("leitner_app_theme") || localStorage.getItem("app_theme") || localStorage.getItem("theme");
+          var lastActiveDark = localStorage.getItem("leitner_last_active_dark");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || lastActiveDark === "true" || (saved === "system" && prefersDark) || (!saved && !lastActiveDark && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch(e) {}
+        try {
+          var searchStr = window.location.search || "";
+          if ((!searchStr || searchStr.indexOf("lang=") === -1) && window.location.hash && window.location.hash.indexOf("?") !== -1) {
+            searchStr = window.location.hash.slice(window.location.hash.indexOf("?"));
+          }
+          var params = new URLSearchParams(searchStr);
+          var rawUrlLang = (params.get("lang") || "").trim().toLowerCase();
+          var resolvedLang = null;
+          if (rawUrlLang === "en" || rawUrlLang.indexOf("en-") === 0) {
+            resolvedLang = "en";
+            try {
+              sessionStorage.setItem("leitner_session_lang_override", "en");
+              sessionStorage.removeItem("leitner_session_output_lang_override");
+            } catch(e) {}
+          } else if (rawUrlLang === "fa" || rawUrlLang.indexOf("fa-") === 0) {
+            resolvedLang = "fa";
+            try {
+              sessionStorage.setItem("leitner_session_lang_override", "fa");
+              sessionStorage.removeItem("leitner_session_output_lang_override");
+            } catch(e) {}
+          }
+          if (!resolvedLang) {
+            try {
+              var sessionLang = sessionStorage.getItem("leitner_session_lang_override");
+              if (sessionLang === "en" || sessionLang === "fa") resolvedLang = sessionLang;
+            } catch(e) {}
+          }
+          if (!resolvedLang) {
+            var storedLang = localStorage.getItem("leitner_app_language");
+            if (storedLang === "en" || storedLang === "fa" || storedLang === "de") {
+              resolvedLang = storedLang;
+            }
+          }
+          if (!resolvedLang) resolvedLang = "fa";
+          document.documentElement.setAttribute("lang", resolvedLang);
+          document.documentElement.setAttribute("dir", resolvedLang === "fa" ? "rtl" : "ltr");
+        } catch(e) {}
+      })();
+    </script>
+    <title>Abed's Leitner</title>
+    <meta name="description" content="Abed's Leitner — Smart 5-box Leitner German vocabulary flashcards with AI generation and bilingual Persian/English support" />
+    <meta property="og:title" content="Abed's Leitner" />
+    <meta property="og:description" content="Abed's Leitner — Smart 5-box Leitner German vocabulary flashcards with AI generation and bilingual Persian/English support" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- PWA & Mobile Web App Meta -->
+    <meta name="theme-color" content="#4338CA" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="لایتر" />
+    <meta name="application-name" content="لایتر" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- PWA Icons & Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Google Fonts: Vazirmatn (FA) & Geist (DE/EN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-background text-on-surface min-h-screen selection:bg-primary-container selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

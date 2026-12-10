@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "لایتر",
+  "short_name": "لایتر",
+  "description": "سامانه هوشمند جعبه لایتنر ۵ مرحله‌ای و یادگیری واژگان آلمانی با هوش مصنوعی و رابط کاربری فارسی",
+  "lang": "fa",
+  "dir": "rtl",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/",
+  "scope": "/",
+  "theme_color": "#4338CA",
+  "background_color": "#faf8ff",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

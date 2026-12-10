@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build & distribution outputs
+build/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Environment files & local secrets
+.env
+.env.*
+!.env.example
+
+# Firebase live project configuration (copy from firebase-applet-config.example.json)
+firebase-applet-config.json
+
+# Runtime-generated local assets
+data/memory-images/*
+!data/memory-images/.gitkeep
+
+# Local AI Studio metadata & chat attachment screenshots
+.aistudio/
+public/assets/aistudio/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

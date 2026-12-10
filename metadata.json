@@ -1,0 +1,6 @@
+{
+  "name": "لایتر",
+  "description": "سامانه هوشمند جعبه لایتنر ۵ مرحله‌ای و یادگیری واژگان آلمانی با هوش مصنوعی و رابط کاربری فارسی",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

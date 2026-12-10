@@ -1,0 +1,29 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Soft premium shadow for stacked cards -->
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-6" dy="12" stdDeviation="16" flood-color="#0B0833" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Transparent background. The foreground is centered inside the Android safe zone -->
+  
+  <!-- Card 1 (Box 1 - Lower opacity, progression base) -->
+  <rect x="292" y="462" width="220" height="280" rx="28" fill="#F2F3FF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2.5" filter="url(#cardShadow)" />
+
+  <!-- Card 2 (Box 2) -->
+  <rect x="347" y="417" width="220" height="280" rx="28" fill="#F2F3FF" fill-opacity="0.30" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" filter="url(#cardShadow)" />
+
+  <!-- Card 3 (Box 3) -->
+  <rect x="402" y="372" width="220" height="280" rx="28" fill="#F2F3FF" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5" filter="url(#cardShadow)" />
+
+  <!-- Card 4 (Box 4) -->
+  <rect x="457" y="327" width="220" height="280" rx="28" fill="#F2F3FF" fill-opacity="0.80" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2.5" filter="url(#cardShadow)" />
+
+  <!-- Card 5 (Box 5 - Solid Mastered state with centered checkmark) -->
+  <g filter="url(#cardShadow)">
+    <rect x="512" y="282" width="220" height="280" rx="28" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5" />
+    <!-- Centered checkmark representing completion/achievement -->
+    <path d="M 596 422 L 614 440 L 648 404" stroke="#2A14B4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
