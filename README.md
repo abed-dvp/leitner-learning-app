@@ -1,5 +1,28 @@
 # Abed's Leitner
 
+## Executive Summary
+
+**Less preparation, more learning — an AI-powered approach to language acquisition.**
+
+While learning German, I identified a major bottleneck in my daily learning routine: researching vocabulary and creating flashcards took an average of 4 minutes per word — 2 hours for just 30 words.
+
+To solve this, I built a lightweight, AI-powered learning application that automates flashcard creation, reduces preparation time, and turns everyday downtime into learning opportunities through hands-free audio review. This reduced preparation time to **30 seconds per word — just 15 minutes for 30 words.**
+
+**Results & Impact**
+- **87.5% less preparation time.**
+- **Learn anywhere** through hands-free audio review.
+- **A1 → B2+ in approximately 1 year:** Personal learning progress supported by this optimized workflow.
+
+**Architecture:** React, TypeScript, Express, IndexedDB, Firebase Firestore, and Gemini API.
+
+**Key engineering decisions:** Offline-first architecture, separation of concerns, structured AI output validation, deterministic fallbacks, and layered caching.
+
+**Quality assurance:** 424 reported passing automated tests across 50 test suites, covering business logic, AI output validation, linguistic accuracy checks, and application components.
+
+**Current scope:** A functional personal learning application with documented architectural decisions, trade-offs, and production scalability considerations.
+
+---
+
 An offline-first, AI-assisted **5-box Leitner spaced repetition web application (PWA)** for learning German vocabulary, built with React, TypeScript, Express, IndexedDB (Dexie), Firebase (Auth + Cloud Firestore), and the Google Gemini API.
 
 Designed originally for Persian-speaking German learners and extended with full **Persian (`fa`) / English (`en`) / German (`de`)** UI localization, independent **per-card output language metadata** (`fa` or `en`), hands-free **Quick Review / Light Review** background audio playback, and a **Real-Life Situations** phrase builder.
@@ -8,6 +31,7 @@ Designed originally for Persian-speaking German learners and extended with full 
 
 ## Table of Contents
 
+- [Executive Summary](#executive-summary)
 - [Core Functionality](#core-functionality)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
