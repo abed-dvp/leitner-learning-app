@@ -2,6 +2,8 @@
 
 **AI-powered language learning · Offline-first PWA**
 
+**[Live Demo (English) →](https://service-61860827813.europe-west1.run.app/?lang=en)**
+
 [Executive summary](#executive-summary) · [Architecture](#system-architecture) · [Testing & evaluation](#testing--ai-evaluation) · [Technical documentation](#technical-documentation)
 
 ---
